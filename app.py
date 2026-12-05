@@ -1197,7 +1197,7 @@ else:
         
         # 🎬 STEP 1: VIDEO UPLOAD GATEWAY
         st.markdown("#### 🎬 Step 1: Upload Media")
-        uploaded_video = st.file_uploader("Drop your final video file here (Max 500MB)", type=["mp4", "mov", "mkv"])
+        uploaded_video = st.file_uploader("Drop your final video file here (Max 200MB)", type=["mp4", "mov", "mkv"])
         
         if uploaded_video:
             st.success(f"✅ Video '{uploaded_video.name}' ready for processing!")
@@ -1517,10 +1517,8 @@ else:
                     try:
                         success_logs = []
                         st.info("☁️ Uploading video to Cloudflare R2...")
-                        file_bytes = uploaded_video.read()
-
                         r2_key = upload_video_to_r2(
-                            file_bytes,
+                            uploaded_video,
                             file_name=uploaded_video.name
                         )
                         
